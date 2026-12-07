@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Tournée de Noël - Logigramme Interactif</title>
-    <!-- Tailwind CSS pour les styles -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Canvas Confetti pour les effets de victoire -->
+    <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Font Awesome pour les icônes -->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Police Google Inter & Playfair Display -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
     
     <script>
@@ -36,7 +36,6 @@
     </script>
 
     <style>
-        /* Neige animée en fond */
         body {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #091e11 100%);
             min-height: 100vh;
@@ -59,17 +58,11 @@
         }
 
         @keyframes fall {
-            0% {
-                opacity: 1;
-                transform: translateY(0) rotate(0deg);
-            }
-            100% {
-                opacity: 0.2;
-                transform: translateY(105vh) rotate(360deg);
-            }
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            100% { opacity: 0.2; transform: translateY(105vh) rotate(360deg); }
         }
 
-        /* Style spécifique pour la grille croisée du logigramme */
+        /* Style spécifique de la grille croisée en escalier */
         .logi-grid-table {
             border-collapse: separate;
             border-spacing: 0;
@@ -77,10 +70,10 @@
         }
 
         .logi-cell {
-            width: 34px;
-            height: 34px;
-            min-width: 34px;
-            min-height: 34px;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            min-height: 36px;
             text-align: center;
             vertical-align: middle;
             border: 1px solid #475569;
@@ -92,10 +85,10 @@
 
         @media (min-width: 640px) {
             .logi-cell {
-                width: 40px;
-                height: 40px;
-                min-width: 40px;
-                min-height: 40px;
+                width: 42px;
+                height: 42px;
+                min-width: 42px;
+                min-height: 42px;
                 font-size: 1.25rem;
             }
         }
@@ -104,7 +97,6 @@
             background-color: rgba(212, 175, 55, 0.25) !important;
         }
 
-        /* Styles d'états des cases */
         .logi-cell-empty {
             background-color: rgba(30, 41, 59, 0.85);
             color: transparent;
@@ -119,7 +111,7 @@
             box-shadow: inset 0 0 8px rgba(74, 222, 128, 0.4);
         }
 
-        /* En-têtes verticaux */
+        /* En-têtes verticaux inclinés */
         .th-vertical {
             height: 120px;
             vertical-align: bottom;
@@ -148,11 +140,21 @@
             white-space: nowrap;
         }
 
-        /* Bordures fortes pour séparer les sous-blocs 4x4 */
+        .section-header-left {
+            background-color: #0f172a;
+            color: #d4af37;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 8px;
+            border: 1px solid #475569;
+            text-align: left;
+        }
+
         .border-right-bold { border-right: 2.5px solid #d4af37 !important; }
         .border-bottom-bold { border-bottom: 2.5px solid #d4af37 !important; }
 
-        /* Animation d'apparition du modal */
         @keyframes modalPop {
             0% { transform: scale(0.8); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
@@ -163,14 +165,14 @@
         }
     </style>
 </head>
-<body class="p-2 md:p-6">
+<body class="p-3 sm:p-6">
 
-    <!-- Flocons de neige générés par JS -->
+    <!-- Flocons animés -->
     <div id="snow-container"></div>
 
     <div class="max-w-5xl mx-auto relative z-10">
 
-        <!-- En-tête principal -->
+        <!-- En-tête -->
         <header class="text-center mb-8 bg-slate-900/80 backdrop-blur border border-xmasGold/30 p-6 rounded-2xl shadow-2xl relative overflow-hidden">
             <div class="absolute -top-10 -left-10 text-xmasGold/10 text-9xl pointer-events-none">
                 <i class="fa-solid fa-snowflake"></i>
@@ -183,17 +185,17 @@
                 Énigme du Calendrier de l'Avent
             </span>
             <h1 class="font-christmas text-4xl sm:text-6xl text-xmasGold mb-2 drop-shadow-md">
-                8 - La Tournée de Noël !
+                8 - La tournée de Noël !
             </h1>
             <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-                Le soir du réveillon, quatre elfes du Père Noël doivent livrer chacun un cadeau spécifique dans une ville différente, à une heure précise de la nuit. Retrouvez qui livre quoi, où et à quelle heure !
+                Le soir du réveillon, quatre elfes du Père Noël doivent livrer chacun un cadeau spécifique dans une ville différente, à une heure précise de la nuit. Qui livre quel cadeau, dans quelle ville, et à quelle heure ?
             </p>
         </header>
 
         <!-- Section Énoncé et Indices -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <!-- Indices Bloc 1 -->
-            <div class="bg-slate-900/80 backdrop-blur border border-slate-700/80 p-5 rounded-xl shadow-lg hover:border-xmasGold/40 transition">
+            <!-- Bloc 1 -->
+            <div class="bg-slate-900/80 backdrop-blur border border-slate-700/80 p-5 rounded-xl shadow-lg">
                 <h3 class="font-title text-xmasGold text-lg font-bold mb-3 flex items-center gap-2">
                     <i class="fa-solid fa-scroll text-xmasRed"></i> Indices (1 à 3)
                 </h3>
@@ -213,8 +215,8 @@
                 </ul>
             </div>
 
-            <!-- Indices Bloc 2 -->
-            <div class="bg-slate-900/80 backdrop-blur border border-slate-700/80 p-5 rounded-xl shadow-lg hover:border-xmasGold/40 transition">
+            <!-- Bloc 2 -->
+            <div class="bg-slate-900/80 backdrop-blur border border-slate-700/80 p-5 rounded-xl shadow-lg">
                 <h3 class="font-title text-xmasGold text-lg font-bold mb-3 flex items-center gap-2">
                     <i class="fa-solid fa-scroll text-xmasRed"></i> Indices (4 à 6)
                 </h3>
@@ -242,16 +244,14 @@
                     <h2 class="font-title text-xl sm:text-2xl text-xmasGold font-bold flex items-center gap-2">
                         <i class="fa-solid fa-table-cells text-xmasGreen"></i> Grille de déduction
                     </h2>
-                    <p class="text-xs text-slate-400">Cliquez sur les cases pour alterner entre : <strong>[Vide]</strong> &rarr; <span class="text-red-400 font-bold">X (Non)</span> &rarr; <span class="text-green-400 font-bold">O (Oui)</span></p>
+                    <p class="text-xs text-slate-400">Cliquez sur les cases pour alterner entre : <strong>[Vide]</strong> &rarr; <span class="text-red-400 font-bold">✕ (Non)</span> &rarr; <span class="text-green-400 font-bold">◯ (Oui)</span></p>
                 </div>
-                <div class="flex items-center gap-2 text-xs">
-                    <button onclick="resetGrid()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-slate-300 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate-left"></i> Réinitialiser la grille
-                    </button>
-                </div>
+                <button onclick="resetGrid()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-slate-300 text-xs transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left"></i> Réinitialiser la grille
+                </button>
             </div>
 
-            <!-- Container défilant pour la grille sur mobile -->
+            <!-- Container défilant pour la grille -->
             <div class="overflow-x-auto pb-4 flex justify-center">
                 <div id="grid-container">
                     <!-- Généré dynamiquement en JS -->
@@ -259,7 +259,7 @@
             </div>
         </div>
 
-        <!-- Section Tableau Récapitulatif (Saisie des réponses) -->
+        <!-- Section Tableau Récapitulatif -->
         <div class="bg-slate-900/90 backdrop-blur border-2 border-xmasGold p-5 sm:p-7 rounded-2xl shadow-2xl mb-8 relative">
             <div class="text-center mb-6">
                 <span class="text-xmasGold text-2xl"><i class="fa-solid fa-crown"></i></span>
@@ -269,7 +269,6 @@
 
             <!-- Grille de sélection pour chaque Elfe -->
             <div class="space-y-4 mb-8">
-                <!-- Header du tableau -->
                 <div class="hidden md:grid grid-cols-4 gap-4 px-4 py-2 bg-slate-800/80 rounded-lg text-xs font-bold uppercase tracking-wider text-xmasGold text-center border border-slate-700">
                     <div>Elfe</div>
                     <div>Ville</div>
@@ -277,11 +276,13 @@
                     <div>Heure</div>
                 </div>
 
-                <!-- Lignes Elfes -->
                 <div id="recap-rows" class="space-y-3">
                     <!-- Généré dynamiquement par JS -->
                 </div>
             </div>
+
+            <!-- Message d'erreur/alerte personnalisée -->
+            <div id="status-toast" class="hidden mb-4 p-3 rounded-xl text-center text-sm font-semibold transition-all"></div>
 
             <!-- Bouton de vérification -->
             <div class="text-center">
@@ -293,8 +294,8 @@
 
     </div>
 
-    <!-- Modal Message Secret (Affiché lors de la victoire) -->
-    <div id="victory-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <!-- Modal Victoire -->
+    <div id="victory-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
         <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-xmasGreenDark border-2 border-xmasGold p-6 sm:p-8 rounded-3xl max-w-lg w-full text-center shadow-2xl relative modal-animate">
             
             <div class="w-20 h-20 bg-xmasGold/20 border-2 border-xmasGold rounded-full flex items-center justify-center mx-auto mb-4 text-xmasGold text-4xl shadow-inner">
@@ -308,32 +309,35 @@
                 <div class="absolute -right-4 -bottom-4 text-xmasGold/10 text-7xl pointer-events-none">
                     <i class="fa-solid fa-envelope-open-text"></i>
                 </div>
-                <span class="block text-xs uppercase tracking-widest text-xmasGold font-bold mb-2">📜 Message Secret Débloqué :</span>
-                <p id="secret-message-text" class="text-white text-base leading-relaxed font-sans italic">
-                    "Bravo mon amour ! Les elfes ont bien livré tous les cadeaux à temps. Le lien ou l'indice pour trouver ton vrai cadeau est dissimulé dans la bibliothèque, juste derrière le livre de recettes !"
+                <span class="block text-xs uppercase tracking-widest text-xmasGold font-bold mb-1">📜 Code secret :</span>
+                <div class="text-center text-3xl font-bold tracking-widest text-xmasGold bg-xmasRed/30 py-2 border border-xmasGold/40 rounded-lg mb-3">
+                    SJLL
+                </div>
+                <span class="block text-xs uppercase tracking-widest text-xmasGold font-bold mb-1">🎁 Indice / Message secret :</span>
+                <p id="secret-message-text" class="text-white text-sm leading-relaxed font-sans italic">
+                    "Bravo mon amour ! Tous les elfes ont livré leurs cadeaux. Utilise ce code secret pour la suite de ton aventure !"
                 </p>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
-                <button onclick="closeModal()" class="flex-1 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl font-bold text-slate-200 transition">
+                <button onclick="closeModal()" class="flex-1 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl font-bold text-slate-200 text-sm transition">
                     Revoir la grille
                 </button>
-                <button onclick="copySecretMessage()" class="flex-1 py-3 bg-xmasGold hover:bg-amber-400 text-slate-950 font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-copy"></i> Copier l'indice
+                <button onclick="copySecretCode()" class="flex-1 py-3 bg-xmasGold hover:bg-amber-400 text-slate-950 font-bold rounded-xl shadow-md text-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy"></i> Copier le code (SJLL)
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Script de logique JS -->
+    <!-- Logique JavaScript -->
     <script>
-        // Données du Logigramme
         const elfes = ["Flocon", "Grelot", "Lutin", "Pistache"];
         const villes = ["Lille", "Lyon", "Marseille", "Strasbourg"];
         const cadeaux = ["Jeu de société", "Lego", "Poupée", "Train électrique"];
         const heures = ["21h00", "22h00", "23h00", "00h00"];
 
-        // Solution exacte 100% résolvable avec les nouveaux indices
+        // Solution exacte unique
         const correctSolution = {
             "Flocon":   { ville: "Strasbourg", cadeau: "Poupée",          heure: "21h00" },
             "Grelot":   { ville: "Lille",      cadeau: "Jeu de société",   heure: "00h00" },
@@ -341,5 +345,344 @@
             "Pistache": { ville: "Marseille",  cadeau: "Lego",             heure: "22h00" }
         };
 
-        // État de la grille croisée en mémoire (key: rowId_colId -> 0: empty, 1: X, 2: O)
-<!-- ... existing code -->
+        // Stockage des états des cases de la grille croisée
+        const gridState = {};
+
+        // Génération des flocons animés
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            const count = 30;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = '❄';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                flake.style.opacity = Math.random();
+                container.appendChild(flake);
+            }
+        }
+
+        // Construction de la Grille Croisée en Escalier (Stepped Grid)
+        function buildSteppedGrid() {
+            const container = document.getElementById('grid-container');
+            const table = document.createElement('table');
+            table.className = 'logi-grid-table';
+
+            // --- LIGNE D'ENTÊTE 1 : Catégories supérieures (Colonnes) ---
+            const headerRow1 = document.createElement('tr');
+            
+            const emptyCorner = document.createElement('th');
+            emptyCorner.colSpan = 1;
+            emptyCorner.rowSpan = 2;
+            emptyCorner.className = 'bg-slate-900 border border-slate-700';
+            headerRow1.appendChild(emptyCorner);
+
+            const catVilles = document.createElement('th');
+            catVilles.colSpan = 4;
+            catVilles.className = 'text-center text-xs font-bold uppercase text-xmasGold bg-slate-800 border border-slate-700 py-1 border-right-bold';
+            catVilles.innerText = "Villes";
+            headerRow1.appendChild(catVilles);
+
+            const catCadeaux = document.createElement('th');
+            catCadeaux.colSpan = 4;
+            catCadeaux.className = 'text-center text-xs font-bold uppercase text-xmasGold bg-slate-800 border border-slate-700 py-1 border-right-bold';
+            catCadeaux.innerText = "Cadeaux";
+            headerRow1.appendChild(catCadeaux);
+
+            const catHeures = document.createElement('th');
+            catHeures.colSpan = 4;
+            catHeures.className = 'text-center text-xs font-bold uppercase text-xmasGold bg-slate-800 border border-slate-700 py-1';
+            catHeures.innerText = "Heures";
+            headerRow1.appendChild(catHeures);
+
+            table.appendChild(headerRow1);
+
+            // --- LIGNE D'ENTÊTE 2 : Sous-colonnes verticales ---
+            const headerRow2 = document.createElement('tr');
+            const allCols = [...villes, ...cadeaux, ...heures];
+            allCols.forEach((colName, index) => {
+                const th = document.createElement('th');
+                th.className = 'th-vertical';
+                if ((index + 1) % 4 === 0) th.classList.add('border-right-bold');
+                const div = document.createElement('div');
+                div.innerText = colName;
+                th.appendChild(div);
+                headerRow2.appendChild(th);
+            });
+            table.appendChild(headerRow2);
+
+            // --- SECTION 1 : BLOC DES ELFES ---
+            // Intitulé de la catégorie à gauche
+            createSectionHeader(table, "Elfes", 12);
+            // 4 lignes (Flocon, Grelot, Lutin, Pistache) x 12 colonnes (Villes, Cadeaux, Heures)
+            createRowBlock(table, elfes, [
+                { items: villes },
+                { items: cadeaux },
+                { items: heures }
+            ]);
+
+            // --- SECTION 2 : BLOC DES HEURES ---
+            createSectionHeader(table, "Heures", 8);
+            // 4 lignes (21h00, 22h00, 23h00, 00h00) x 8 colonnes (Villes, Cadeaux)
+            createRowBlock(table, heures, [
+                { items: villes },
+                { items: cadeaux }
+            ]);
+
+            // --- SECTION 3 : BLOC DES CADEAUX ---
+            createSectionHeader(table, "Cadeaux", 4);
+            // 4 lignes (Jeu de société, Lego, Poupée, Train électrique) x 4 colonnes (Villes)
+            createRowBlock(table, cadeaux, [
+                { items: villes }
+            ]);
+
+            container.innerHTML = '';
+            container.appendChild(table);
+        }
+
+        // Ajoute un bandeau d'intitulé de catégorie sur le côté gauche
+        function createSectionHeader(table, title, activeColsCount) {
+            const tr = document.createElement('tr');
+            const th = document.createElement('th');
+            th.className = 'section-header-left';
+            th.innerText = title;
+            tr.appendChild(th);
+
+            // Remplissage vide sous les colonnes inactives pour conserver l'escalier
+            for (let i = 0; i < activeColsCount; i++) {
+                const tdPlaceholder = document.createElement('td');
+                tdPlaceholder.className = 'bg-slate-950/40 border-t border-slate-800';
+                if ((i + 1) % 4 === 0) tdPlaceholder.classList.add('border-right-bold');
+                tr.appendChild(tdPlaceholder);
+            }
+
+            table.appendChild(tr);
+        }
+
+        // Crée les lignes pour une catégorie avec les étiquettes à gauche bien visibles
+        function createRowBlock(table, rowItems, colGroups) {
+            rowItems.forEach((rowName, rIndex) => {
+                const tr = document.createElement('tr');
+
+                // En-tête horizontal à gauche
+                const th = document.createElement('th');
+                th.className = 'th-horizontal';
+                th.innerText = rowName;
+                if (rIndex === rowItems.length - 1) th.classList.add('border-bottom-bold');
+                tr.appendChild(th);
+
+                // Pour chaque groupe de colonnes actif
+                colGroups.forEach((cg) => {
+                    cg.items.forEach((cName, cIndex) => {
+                        const cell = document.createElement('td');
+                        const cellId = `${rowName}_${cName}`;
+                        cell.id = `cell_${cellId}`;
+                        cell.className = 'logi-cell logi-cell-empty';
+                        
+                        // Bordures renforcées de section
+                        if ((cIndex + 1) % 4 === 0) cell.classList.add('border-right-bold');
+                        if (rIndex === rowItems.length - 1) cell.classList.add('border-bottom-bold');
+
+                        cell.onclick = () => toggleCell(cellId);
+
+                        // Restaurer l'état s'il existe déjà
+                        const state = gridState[cellId] || 0;
+                        if (state === 1) {
+                            cell.className = cell.className.replace('logi-cell-empty', 'logi-cell-x');
+                            cell.innerText = '✕';
+                        } else if (state === 2) {
+                            cell.className = cell.className.replace('logi-cell-empty', 'logi-cell-o');
+                            cell.innerText = '◯';
+                        }
+
+                        tr.appendChild(cell);
+                    });
+                });
+
+                table.appendChild(tr);
+            });
+        }
+
+        // Cycle d'état de la case : Empty (0) -> X (1) -> O (2) -> Empty (0)
+        function toggleCell(cellId) {
+            const current = gridState[cellId] || 0;
+            const next = (current + 1) % 3;
+            gridState[cellId] = next;
+
+            const el = document.getElementById(`cell_${cellId}`);
+            if (!el) return;
+
+            el.className = el.className.replace(/logi-cell-(empty|x|o)/g, '').trim();
+
+            if (next === 0) {
+                el.classList.add('logi-cell-empty');
+                el.innerText = '';
+            } else if (next === 1) {
+                el.classList.add('logi-cell-x');
+                el.innerText = '✕';
+            } else if (next === 2) {
+                el.classList.add('logi-cell-o');
+                el.innerText = '◯';
+            }
+        }
+
+        function resetGrid() {
+            Object.keys(gridState).forEach(k => gridState[k] = 0);
+            buildSteppedGrid();
+        }
+
+        // Génération du tableau récapitulatif avec sélecteurs
+        function buildRecapTable() {
+            const container = document.getElementById('recap-rows');
+            container.innerHTML = '';
+
+            elfes.forEach(elfe => {
+                const row = document.createElement('div');
+                row.className = "grid grid-cols-1 md:grid-cols-4 gap-3 p-3 bg-slate-800/50 rounded-xl border border-slate-700/70 items-center";
+
+                // Nom de l'elfe
+                const elfeLabel = document.createElement('div');
+                elfeLabel.className = "font-bold text-xmasGold text-base flex items-center gap-2 px-2";
+                elfeLabel.innerHTML = `<i class="fa-solid fa-user-ninja text-xmasRed text-xs"></i> ${elfe}`;
+                row.appendChild(elfeLabel);
+
+                // Select Ville
+                const selectVille = createSelect(`select_ville_${elfe}`, villes, "Ville ?");
+                row.appendChild(selectVille);
+
+                // Select Cadeau
+                const selectCadeau = createSelect(`select_cadeau_${elfe}`, cadeaux, "Cadeau ?");
+                row.appendChild(selectCadeau);
+
+                // Select Heure
+                const selectHeure = createSelect(`select_heure_${elfe}`, heures, "Heure ?");
+                row.appendChild(selectHeure);
+
+                container.appendChild(row);
+            });
+        }
+
+        function createSelect(id, options, placeholder) {
+            const wrapper = document.createElement('div');
+            const select = document.createElement('select');
+            select.id = id;
+            select.className = "w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-xmasGold transition";
+
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = "";
+            defaultOpt.innerText = `-- ${placeholder} --`;
+            select.appendChild(defaultOpt);
+
+            options.forEach(opt => {
+                const o = document.createElement('option');
+                o.value = opt;
+                o.innerText = opt;
+                select.appendChild(o);
+            });
+
+            wrapper.appendChild(select);
+            return wrapper;
+        }
+
+        // Toast de statut personnalisé au lieu d'alert()
+        function showStatus(message, isError = true) {
+            const toast = document.getElementById('status-toast');
+            toast.innerText = message;
+            toast.className = `mb-4 p-3 rounded-xl text-center text-sm font-semibold transition-all shadow-md ${
+                isError ? 'bg-red-900/70 border border-red-500 text-red-200' : 'bg-emerald-900/70 border border-emerald-500 text-emerald-200'
+            }`;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Vérification de la solution finale
+        function verifyAnswer() {
+            let allFilled = true;
+            let isCorrect = true;
+
+            elfes.forEach(elfe => {
+                const v = document.getElementById(`select_ville_${elfe}`).value;
+                const c = document.getElementById(`select_cadeau_${elfe}`).value;
+                const h = document.getElementById(`select_heure_${elfe}`).value;
+
+                if (!v || !c || !h) {
+                    allFilled = false;
+                }
+
+                const expected = correctSolution[elfe];
+                if (v !== expected.ville || c !== expected.cadeau || h !== expected.heure) {
+                    isCorrect = false;
+                }
+            });
+
+            if (!allFilled) {
+                showStatus("⚠️ Merci de compléter l'ensemble des cases du tableau récapitulatif pour valider !", true);
+                return;
+            }
+
+            if (isCorrect) {
+                triggerVictory();
+            } else {
+                showStatus("❌ Hop hop hop ! Certaines associations ne correspondent pas aux 6 indices. Relis bien l'énoncé !", true);
+            }
+        }
+
+        // Effets et ouverture du modal de victoire
+        function triggerVictory() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 80,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 }
+                    });
+                    confetti({
+                        particleCount: 80,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 }
+                    });
+                }, 300);
+            }
+
+            document.getElementById('victory-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('victory-modal').classList.add('hidden');
+        }
+
+        function copySecretCode() {
+            const textToCopy = "Code secret : SJLL";
+            const tempInput = document.createElement("input");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showStatus("📋 Code (SJLL) copié dans le presse-papier !", false);
+            closeModal();
+        }
+
+        // Initialisation au chargement
+        window.onload = function() {
+            createSnowflakes();
+            buildSteppedGrid();
+            buildRecapTable();
+        };
+    </script>
+</body>
+</html>
