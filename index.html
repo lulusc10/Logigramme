@@ -253,23 +253,23 @@
 
             <!-- Container défilant pour la grille -->
             <div class="overflow-x-auto pb-4 flex justify-center">
-                <div id="grid-container">
+                <div id="grid-container" class="min-w-max">
                     <!-- Généré dynamiquement en JS -->
                 </div>
             </div>
         </div>
 
-        <!-- Section Tableau Récapitulatif -->
+        <!-- Section Tableau Récapitulatif Final -->
         <div class="bg-slate-900/90 backdrop-blur border-2 border-xmasGold p-5 sm:p-7 rounded-2xl shadow-2xl mb-8 relative">
             <div class="text-center mb-6">
                 <span class="text-xmasGold text-2xl"><i class="fa-solid fa-crown"></i></span>
-                <h2 class="font-title text-2xl sm:text-3xl text-white font-bold">Tableau Récapitulatif</h2>
+                <h2 class="font-title text-2xl sm:text-3xl text-white font-bold">Tableau Récapitulatif Final</h2>
                 <p class="text-slate-300 text-sm mt-1">Sélectionnez la combinaison finale attribuée à chaque elfe :</p>
             </div>
 
             <!-- Grille de sélection pour chaque Elfe -->
             <div class="space-y-4 mb-8">
-                <div class="hidden md:grid grid-cols-4 gap-4 px-4 py-2 bg-slate-800/80 rounded-lg text-xs font-bold uppercase tracking-wider text-xmasGold text-center border border-slate-700">
+                <div class="hidden md:grid grid-cols-4 gap-4 px-4 py-2.5 bg-slate-800/90 rounded-lg text-xs font-bold uppercase tracking-wider text-xmasGold text-center border border-slate-700">
                     <div>Elfe</div>
                     <div>Ville</div>
                     <div>Cadeau</div>
@@ -287,7 +287,7 @@
             <!-- Bouton de vérification -->
             <div class="text-center">
                 <button onclick="verifyAnswer()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-xmasRed to-red-700 hover:from-red-600 hover:to-xmasRed text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-red-900/50 transform hover:-translate-y-0.5 active:translate-y-0 transition-all border border-red-400/30 flex items-center justify-center gap-3 mx-auto">
-                    <i class="fa-solid fa-key text-xmasGold"></i> Valider et révéler le message secret
+                    <i class="fa-solid fa-key text-xmasGold"></i> Vérifier mes réponses
                 </button>
             </div>
         </div>
@@ -377,7 +377,8 @@
             const emptyCorner = document.createElement('th');
             emptyCorner.colSpan = 1;
             emptyCorner.rowSpan = 2;
-            emptyCorner.className = 'bg-slate-900 border border-slate-700';
+            emptyCorner.className = 'bg-slate-900 border border-slate-700 px-3 min-w-[140px] text-xs text-slate-400 font-semibold';
+            emptyCorner.innerText = "Catégories";
             headerRow1.appendChild(emptyCorner);
 
             const catVilles = document.createElement('th');
@@ -415,9 +416,7 @@
             table.appendChild(headerRow2);
 
             // --- SECTION 1 : BLOC DES ELFES ---
-            // Intitulé de la catégorie à gauche
             createSectionHeader(table, "Elfes", 12);
-            // 4 lignes (Flocon, Grelot, Lutin, Pistache) x 12 colonnes (Villes, Cadeaux, Heures)
             createRowBlock(table, elfes, [
                 { items: villes },
                 { items: cadeaux },
@@ -426,7 +425,6 @@
 
             // --- SECTION 2 : BLOC DES HEURES ---
             createSectionHeader(table, "Heures", 8);
-            // 4 lignes (21h00, 22h00, 23h00, 00h00) x 8 colonnes (Villes, Cadeaux)
             createRowBlock(table, heures, [
                 { items: villes },
                 { items: cadeaux }
@@ -434,7 +432,6 @@
 
             // --- SECTION 3 : BLOC DES CADEAUX ---
             createSectionHeader(table, "Cadeaux", 4);
-            // 4 lignes (Jeu de société, Lego, Poupée, Train électrique) x 4 colonnes (Villes)
             createRowBlock(table, cadeaux, [
                 { items: villes }
             ]);
