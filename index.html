@@ -200,15 +200,15 @@
                 <ul class="space-y-3 text-sm text-slate-200">
                     <li class="flex items-start gap-3 bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
                         <span class="bg-xmasRed/80 text-white font-bold w-6 h-6 flex items-center justify-center rounded-full shrink-0 text-xs">1</span>
-                        <span>L'elfe qui livre à <strong>Strasbourg</strong> n'offre pas de <em>train électrique</em> et ne part pas à <strong>23h00</strong>.</span>
+                        <span><strong>Grelot</strong> effectue sa livraison à <strong>00h00 pile</strong>, mais ce n'est ni à Marseille ni à Lyon.</span>
                     </li>
                     <li class="flex items-start gap-3 bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
                         <span class="bg-xmasRed/80 text-white font-bold w-6 h-6 flex items-center justify-center rounded-full shrink-0 text-xs">2</span>
-                        <span><strong>Grelot</strong> effectue sa livraison à <strong>minuit pile (00h00)</strong>, mais ce n'est pas pour apporter la <em>poupée</em>.</span>
+                        <span>L'elfe qui livre le <em>Train électrique</em> part à <strong>23h00</strong>, soit exactement une heure après <strong>Pistache</strong>.</span>
                     </li>
                     <li class="flex items-start gap-3 bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
                         <span class="bg-xmasRed/80 text-white font-bold w-6 h-6 flex items-center justify-center rounded-full shrink-0 text-xs">3</span>
-                        <span>L'elfe qui apporte les <em>Legos</em> part plus tôt que celui qui va à <strong>Lyon</strong>.</span>
+                        <span>La livraison à <strong>Strasbourg</strong> se fait à <strong>21h00</strong> et concerne la <em>Poupée</em>.</span>
                     </li>
                 </ul>
             </div>
@@ -221,13 +221,128 @@
                 <ul class="space-y-3 text-sm text-slate-200">
                     <li class="flex items-start gap-3 bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
                         <span class="bg-xmasRed/80 text-white font-bold w-6 h-6 flex items-center justify-center rounded-full shrink-0 text-xs">4</span>
-                        <span><strong>Flocon</strong> ne livre pas de <em>jeu de société</em> et ne se rend pas à <strong>Lille</strong>.</span>
+                        <span>L'elfe qui apporte les <em>Legos</em> part juste après celui de la Poupée, mais avant celui qui va à <strong>Lyon</strong>.</span>
                     </li>
                     <li class="flex items-start gap-3 bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
                         <span class="bg-xmasRed/80 text-white font-bold w-6 h-6 flex items-center justify-center rounded-full shrink-0 text-xs">5</span>
-                        <span>Le cadeau livré à <strong>Marseille</strong> est apporté à <strong>21h00</strong>, mais ce n'est pas par l'elfe <strong>Pistache</strong>.</span>
+                        <span><strong>Flocon</strong> ne livre pas de <em>Jeu de société</em> et ne va pas à <strong>Lille</strong>.</span>
                     </li>
                     <li class="flex items-start gap-3 bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
+                        <span class="bg-xmasRed/80 text-white font-bold w-6 h-6 flex items-center justify-center rounded-full shrink-0 text-xs">6</span>
+                        <span>Le <em>Jeu de société</em> est livré à <strong>00h00</strong>.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section Grille Croisée du Logigramme -->
+        <div class="bg-slate-900/80 backdrop-blur border border-xmasGold/40 p-4 sm:p-6 rounded-2xl shadow-2xl mb-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-4">
+                <div>
+                    <h2 class="font-title text-xl sm:text-2xl text-xmasGold font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-table-cells text-xmasGreen"></i> Grille de déduction
+                    </h2>
+                    <p class="text-xs text-slate-400">Cliquez sur les cases pour alterner entre : <strong>[Vide]</strong> &rarr; <span class="text-red-400 font-bold">X (Non)</span> &rarr; <span class="text-green-400 font-bold">O (Oui)</span></p>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <button onclick="resetGrid()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-slate-300 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left"></i> Réinitialiser la grille
+                    </button>
+                </div>
+            </div>
+
+            <!-- Container défilant pour la grille sur mobile -->
+            <div class="overflow-x-auto pb-4 flex justify-center">
+                <div id="grid-container">
+                    <!-- Généré dynamiquement en JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Tableau Récapitulatif (Saisie des réponses) -->
+        <div class="bg-slate-900/90 backdrop-blur border-2 border-xmasGold p-5 sm:p-7 rounded-2xl shadow-2xl mb-8 relative">
+            <div class="text-center mb-6">
+                <span class="text-xmasGold text-2xl"><i class="fa-solid fa-crown"></i></span>
+                <h2 class="font-title text-2xl sm:text-3xl text-white font-bold">Tableau Récapitulatif</h2>
+                <p class="text-slate-300 text-sm mt-1">Sélectionnez la combinaison finale attribuée à chaque elfe :</p>
+            </div>
+
+            <!-- Grille de sélection pour chaque Elfe -->
+            <div class="space-y-4 mb-8">
+                <!-- Header du tableau -->
+                <div class="hidden md:grid grid-cols-4 gap-4 px-4 py-2 bg-slate-800/80 rounded-lg text-xs font-bold uppercase tracking-wider text-xmasGold text-center border border-slate-700">
+                    <div>Elfe</div>
+                    <div>Ville</div>
+                    <div>Cadeau</div>
+                    <div>Heure</div>
+                </div>
+
+                <!-- Lignes Elfes -->
+                <div id="recap-rows" class="space-y-3">
+                    <!-- Généré dynamiquement par JS -->
+                </div>
+            </div>
+
+            <!-- Bouton de vérification -->
+            <div class="text-center">
+                <button onclick="verifyAnswer()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-xmasRed to-red-700 hover:from-red-600 hover:to-xmasRed text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-red-900/50 transform hover:-translate-y-0.5 active:translate-y-0 transition-all border border-red-400/30 flex items-center justify-center gap-3 mx-auto">
+                    <i class="fa-solid fa-key text-xmasGold"></i> Valider et révéler le message secret
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Message Secret (Affiché lors de la victoire) -->
+    <div id="victory-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-xmasGreenDark border-2 border-xmasGold p-6 sm:p-8 rounded-3xl max-w-lg w-full text-center shadow-2xl relative modal-animate">
+            
+            <div class="w-20 h-20 bg-xmasGold/20 border-2 border-xmasGold rounded-full flex items-center justify-center mx-auto mb-4 text-xmasGold text-4xl shadow-inner">
+                <i class="fa-solid fa-gift animate-bounce"></i>
+            </div>
+
+            <h2 class="font-christmas text-4xl sm:text-5xl text-xmasGold mb-2">Félicitations !</h2>
+            <p class="text-emerald-300 font-semibold text-lg mb-4">Tu as résolu le logigramme de Noël avec succès !</p>
+
+            <div class="bg-slate-950/70 border border-xmasGold/50 p-5 rounded-2xl mb-6 shadow-inner text-left relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 text-xmasGold/10 text-7xl pointer-events-none">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <span class="block text-xs uppercase tracking-widest text-xmasGold font-bold mb-2">📜 Message Secret Débloqué :</span>
+                <p id="secret-message-text" class="text-white text-base leading-relaxed font-sans italic">
+                    "Bravo mon amour ! Les elfes ont bien livré tous les cadeaux à temps. Le lien ou l'indice pour trouver ton vrai cadeau est dissimulé dans la bibliothèque, juste derrière le livre de recettes !"
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="closeModal()" class="flex-1 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl font-bold text-slate-200 transition">
+                    Revoir la grille
+                </button>
+                <button onclick="copySecretMessage()" class="flex-1 py-3 bg-xmasGold hover:bg-amber-400 text-slate-950 font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy"></i> Copier l'indice
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de logique JS -->
+    <script>
+        // Données du Logigramme
+        const elfes = ["Flocon", "Grelot", "Lutin", "Pistache"];
+        const villes = ["Lille", "Lyon", "Marseille", "Strasbourg"];
+        const cadeaux = ["Jeu de société", "Lego", "Poupée", "Train électrique"];
+        const heures = ["21h00", "22h00", "23h00", "00h00"];
+
+        // Solution exacte 100% résolvable avec les nouveaux indices
+        const correctSolution = {
+            "Flocon":   { ville: "Strasbourg", cadeau: "Poupée",          heure: "21h00" },
+            "Grelot":   { ville: "Lille",      cadeau: "Jeu de société",   heure: "00h00" },
+            "Lutin":    { ville: "Lyon",       cadeau: "Train électrique", heure: "23h00" },
+            "Pistache": { ville: "Marseille",  cadeau: "Lego",             heure: "22h00" }
+        };
+
+        // État de la grille croisée en mémoire (key: rowId_colId -> 0: empty, 1: X, 2: O)
+<!-- ... existing code --> items-start gap-3 bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
                         <span class="bg-xmasRed/80 text-white font-bold w-6 h-6 flex items-center justify-center rounded-full shrink-0 text-xs">6</span>
                         <span>Le <em>train électrique</em> est livré une heure après la <em>poupée</em>.</span>
                     </li>
